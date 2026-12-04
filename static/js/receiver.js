@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const errorMsg = document.getElementById('errorMsg');
 
     let selectedFile = null;
+    let previewObjectUrl = null;
 
     // Handle drag and drop for receiver
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
@@ -48,15 +49,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleFiles(files) {
         if (files.length > 0) {
             selectedFile = files[0];
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                imagePreview.src = e.target.result;
-                uploadArea.classList.add('hidden');
-                previewArea.classList.remove('hidden');
-                resultCard.classList.add('hidden'); // hide previous result if any
-                errorMsg.classList.add('hidden');
-            };
-            reader.readAsDataURL(selectedFile);
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+            }
+            previewObjectUrl = URL.createObjectURL(selectedFile);
+            imagePreview.src = previewObjectUrl;
+            uploadArea.classList.add('hidden');
+            previewArea.classList.remove('hidden');
+            resultCard.classList.add('hidden'); // hide previous result if any
+            errorMsg.classList.add('hidden');
         }
     }
 
@@ -93,7 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Update UI with decrypted data
-            decryptedImage.src = data.decryptedUrl + "?t=" + new Date().getTime(); // cache busting 
+            const isDataUrl = data.decryptedUrl.startsWith('data:');
+            decryptedImage.src = isDataUrl
+                ? data.decryptedUrl
+                : data.decryptedUrl + "?t=" + new Date().getTime(); // cache busting for file URLs
             downloadDecrypted.href = data.decryptedUrl;
 
             resultCard.classList.remove('hidden');

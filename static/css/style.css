@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+/* Fonts loaded via <link> in HTML templates to avoid duplicate render-blocking @import */
 
 /* ─── PALETTE ────────────────────────────────────────────────────────────── */
 :root {
@@ -91,55 +91,27 @@ body {
   /* fallback if video fails */
 }
 
-/* ─── VIDEO BACKGROUND ────────────────────────────────────────────────────── */
-.bg-video-wrap {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-}
-
-.bg-video-wrap video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.9;
-}
-
-/* CSS animated fallback (shown until video loads) */
+/* ─── LIGHTWEIGHT AMBIENT BACKGROUND ───────────────────────────────────────── */
 .bg-fallback {
   position: fixed;
   inset: 0;
   z-index: -3;
-  background: linear-gradient(135deg, #2B35A8 0%, #2D7A8B 50%, #00D4AA 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 10s ease infinite;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(43, 53, 168, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(0, 212, 170, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(45, 122, 139, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #070d2e 0%, #0b1945 50%, #061c2a 100%);
 }
 
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Dark overlay so text stays legible over the video */
+/* Dark overlay so text stays legible */
 .bg-overlay {
   position: fixed;
   inset: 0;
   z-index: -1;
   background: linear-gradient(160deg,
-      rgba(4, 8, 40, 0.68) 0%,
-      rgba(8, 18, 60, 0.62) 60%,
-      rgba(0, 30, 40, 0.65) 100%);
-  backdrop-filter: blur(1px);
+      rgba(4, 8, 40, 0.35) 0%,
+      rgba(8, 18, 60, 0.30) 60%,
+      rgba(0, 30, 40, 0.35) 100%);
 }
 
 /* ─── NAV ─────────────────────────────────────────────────────────────────── */
@@ -151,10 +123,9 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 36px;
-  background: rgba(5, 12, 50, 0.82);
-  backdrop-filter: blur(22px) saturate(1.4);
-  border-bottom: 1px solid rgba(0, 212, 170, 0.12);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.3), 0 4px 24px rgba(0,0,0,0.25);
+  background: rgba(6, 13, 50, 0.94);
+  border-bottom: 1px solid rgba(0, 212, 170, 0.14);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.25);
 }
 
 .brand {
@@ -499,13 +470,12 @@ form {
 
 /* ─── CARDS ──────────────────────────────────────────────────────────────── */
 .card {
-  background: var(--surface-card);
+  background: rgba(13, 25, 64, 0.88);
   border: 1px solid var(--border-subtle);
   border-radius: var(--card-radius);
   padding: 24px;
-  backdrop-filter: blur(20px);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
 }
 
 .card:hover {
@@ -890,12 +860,11 @@ form {
 
 /* ─── TERMINAL BLOCK ─────────────────────────────────────────────────────── */
 .terminal-block {
-  background: rgba(5, 12, 40, 0.8);
+  background: rgba(5, 12, 40, 0.90);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 16px;
   margin-top: 14px;
-  backdrop-filter: blur(8px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 

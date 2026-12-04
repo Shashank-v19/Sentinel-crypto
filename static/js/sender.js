@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const valUaci = document.getElementById('valUaci');
 
     let selectedFile = null;
+    let previewObjectUrl = null;
 
     // Handle drag and drop
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
@@ -54,15 +55,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleFiles(files) {
         if (files.length > 0) {
             selectedFile = files[0];
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                imagePreview.src = e.target.result;
-                uploadArea.classList.add('hidden');
-                previewArea.classList.remove('hidden');
-                resultCard.classList.add('hidden'); // hide previous result if any
-                uploadCard.classList.remove('full-width');
-            };
-            reader.readAsDataURL(selectedFile);
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+            }
+            previewObjectUrl = URL.createObjectURL(selectedFile);
+            imagePreview.src = previewObjectUrl;
+            uploadArea.classList.add('hidden');
+            previewArea.classList.remove('hidden');
+            resultCard.classList.add('hidden'); // hide previous result if any
+            uploadCard.classList.remove('full-width');
         }
     }
 

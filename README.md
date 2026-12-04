@@ -77,7 +77,6 @@ Encryption-Project/
 │   ├── css/style.css
 │   ├── js/sender.js
 │   ├── js/receiver.js
-│   ├── video/bg_loop.mp4
 │   └── uploads/        # Runtime session files (gitignored)
 └── templates/
     ├── sender.html
